@@ -24,7 +24,7 @@ graph TD
     style Chat_Domain fill:none,stroke:#ccc,stroke-dasharray: 5 5;
     style Matching_Domain fill:none,stroke:#ccc,stroke-dasharray: 5 5;
     style Data_Access fill:none,stroke:#ccc,stroke-dasharray: 5 5;
-    style Catalog_Domain fill:none,stroke:#ccc,stroke-dasharray: 5 5;
+    style Admin_Catalog_Domain fill:none,stroke:#ccc,stroke-dasharray: 5 5;
     style Storage fill:none,stroke:#ccc,stroke-dasharray: 5 5;
 
     %% 1. Client Layer
@@ -36,7 +36,7 @@ graph TD
     %% 2. API Entry (Controllers)
     subgraph Controllers ["FastAPI Controllers Layer"]
         UC[Users Controller]
-        IC[Admin Catalog Imports Controller]
+        IC[Admin and Catalog Imports Controller]
         CC[Chat Controller]
         MC[Matching Controller]
     end
@@ -62,8 +62,9 @@ graph TD
         M_SVC[Matching Service]
     end
 
-    subgraph Catalog_Domain ["Catalog Domain Services"]
+    subgraph Admin_Catalog_Domain ["Admin and Catalog Imports Services"]
         C_IMP[Course Import Service]
+        UM_SVC[User Management Service]
     end
 
     %% 4. Data Access
@@ -80,7 +81,7 @@ graph TD
     %% Apply Classes
     class U,RE clientStyle;
     class UC,IC,CC,MC controllerStyle;
-    class A_SVC,PC_SVC,C_IMP,LOGIN_SVC,REG_SVC,DEL_SVC,R_MGR,MSG,REA,JLV,UPL,M_SVC serviceStyle;
+    class A_SVC,PC_SVC,C_IMP,UM_SVC,LOGIN_SVC,REG_SVC,DEL_SVC,R_MGR,MSG,REA,JLV,UPL,M_SVC serviceStyle;
     class MODS,PG,S3 dataStyle;
 
     %% Relationships / Flow
@@ -90,6 +91,7 @@ graph TD
     UC --> A_SVC
     UC --> PC_SVC
     IC -->|starts background import| C_IMP
+    IC --> UM_SVC
     A_SVC --> LOGIN_SVC
     A_SVC --> REG_SVC
     A_SVC --> DEL_SVC
@@ -104,6 +106,7 @@ graph TD
 
     %% Connect Domain Services explicitly to Data Access
     C_IMP -->|publishes Banner course catalog| MODS
+    UM_SVC <--> MODS
     Users_Domain <--> MODS
     PC_SVC <--> MODS
     Chat_Domain <--> MODS
