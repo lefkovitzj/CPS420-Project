@@ -44,6 +44,7 @@ graph TD
     %% 3. Domain Services
     subgraph Users_Domain ["Users Domain Services"]
         A_SVC[Auth Service]
+        PC_SVC[Profile Courses Service]
         LOGIN_SVC[2FA Login Service]
         REG_SVC[Registration Service]
         DEL_SVC[Deletion Service]
@@ -79,7 +80,7 @@ graph TD
     %% Apply Classes
     class U,RE clientStyle;
     class UC,IC,CC,MC controllerStyle;
-    class A_SVC,C_IMP,LOGIN_SVC,REG_SVC,DEL_SVC,R_MGR,MSG,REA,JLV,UPL,M_SVC serviceStyle;
+    class A_SVC,PC_SVC,C_IMP,LOGIN_SVC,REG_SVC,DEL_SVC,R_MGR,MSG,REA,JLV,UPL,M_SVC serviceStyle;
     class MODS,PG,S3 dataStyle;
 
     %% Relationships / Flow
@@ -87,6 +88,7 @@ graph TD
     RE <-->|HTTP Req / Resp| Controllers
 
     UC --> A_SVC
+    UC --> PC_SVC
     IC -->|starts background import| C_IMP
     A_SVC --> LOGIN_SVC
     A_SVC --> REG_SVC
@@ -103,6 +105,7 @@ graph TD
     %% Connect Domain Services explicitly to Data Access
     C_IMP -->|publishes Banner course catalog| MODS
     Users_Domain <--> MODS
+    PC_SVC <--> MODS
     Chat_Domain <--> MODS
     Matching_Domain <--> MODS
 
